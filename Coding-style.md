@@ -42,3 +42,103 @@ printk messages, because that breaks the ability to grep for them.
 * Use tabs that are 8 characters in length
 * Length of line is 80 columns
 * Break long statements to sensible chunks
+
+## Placing braces and spaces
+
+### Control structures
+>Unlike the indent size, there are few technical reasons to
+choose one placement strategy over the other, but the preferred way, as
+shown to us by the prophets Kernighan and Ritchie, is to put the opening
+brace last on the line, and put the closing brace first, thusly:
+
+```cpp
+if (x is true) {
+        we do y
+}
+```
+>This applies to all non-function statement blocks (if, switch, for, while, do).
+The preferred way to ease multiple indentation levels in a switch statement is
+to align the "switch" and its subordinate "case" labels in the same column
+instead of "double-indenting" the "case" labels.
+```cpp
+switch (action) {
+case KOBJ_ADD:
+	return "add";
+case KOBJ_REMOVE:
+	return "remove";
+case KOBJ_CHANGE:
+	return "change";
+default:
+	return NULL;
+}
+```
+
+### Classes, structs and functions
+
+TBD.
+
+### Spaces
+
+From kernel coding style chapter 3.1:
+
+>Use a space after (most) keywords. The
+notable exceptions are sizeof, typeof, alignof, and __attribute__, which look
+somewhat like functions (and are usually used with parentheses in Linux,
+although they are not required in the language, as in: "sizeof info" after
+"struct fileinfo info;" is declared).
+
+>So use a space after these keywords
+```cpp
+if, switch, case, for, do, while
+```
+>but not with
+```cpp
+sizeof, typeof, alignof
+```
+>E.g
+```cpp
+s = sizeof(struct file);
+```
+>instead.
+
+>When declaring pointer data or a function that returns a pointer type, the
+preferred use of '*' is adjacent to the data name or function name and not
+adjacent to the type name.  Examples:
+```cpp
+char *linux_banner;
+unsigned long long memparse(char *ptr, char **retptr);
+char *match_strdup(substring_t *s);
+```
+>Use one space around (on each side of) most binary and ternary operators,
+such as any of these:
+```cpp
+	=  +  -  <  >  *  /  %  |  &  ^  <=  >=  ==  !=  ?  :
+```
+>but no space after unary operators:
+```cpp
+	&  *  +  -  ~  !  sizeof  typeof  alignof  __attribute__  defined
+```
+>no space before the postfix increment & decrement unary operators:
+```cpp
+	++  --
+```
+>no space after the prefix increment & decrement unary operators:
+```cpp
+	++  --
+```
+>and no space around the '.' and "->" structure member operators.
+
+>Do not leave trailing whitespace at the ends of lines.
+
+### TLDR
+* Opening brace last on the line, closing brace first
+* So use a space after these keywords
+  * if, switch, case, for, do, while
+* Do not use space after these keywords
+  * sizeof, typeof, alignof
+  * use ```s = sizeof(struct file);``` instead
+* One space on each side of most binary and ternary operators
+* No space after unary operators
+* No space before the postfix increment & decrement operators
+* No space after the prefix increment & decrement operators
+* Do not add spaces around (parenthized expressions).
