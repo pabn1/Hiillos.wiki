@@ -142,3 +142,82 @@ such as any of these:
 * No space before the postfix increment & decrement operators
 * No space after the prefix increment & decrement operators
 * Do not add spaces around (parenthized expressions).
+
+## Naming
+
+From [Google C++ coding style, naming chapter](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html#Naming):
+
+### General
+>Function names, variable names, and filenames should be descriptive; eschew abbreviation. Give as descriptive a name as possible, within reason. Do not worry about saving horizontal space as it is far more important to make your code immediately understandable by a new reader. **Do not use abbreviations that are ambiguous or unfamiliar to readers outside your project, and do not abbreviate by deleting letters within a word.**
+>Good examples:
+```cpp
+int price_count_reader;    // No abbreviation.
+int num_errors;            // "num" is a widespread convention.
+int num_dns_connections;   // Most people know what "DNS" stands for.
+```
+>Bad examples:
+```cpp
+int n;                     // Meaningless.
+int nerr;                  // Ambiguous abbreviation.
+int n_comp_conns;          // Ambiguous abbreviation.
+int wgc_connections;       // Only your group knows what this stands for.
+int pc_reader;             // Lots of things can be abbreviated "pc".
+int cstmr_id;              // Deletes internal letters.
+```
+
+### File names
+TBD
+
+### Type Names
+>The names of all types — classes, structs, typedefs, and enums — have the same naming convention. Type names should start with a capital letter and have a capital letter for each new word. No underscores.
+```cpp
+// classes and structs
+class UrlTable { ...
+class UrlTableTester { ...
+struct UrlTableProperties { ...
+// typedefs
+typedef hash_map<UrlTableProperties *, string> PropertiesMap;
+// enums
+enum UrlTableErrors { ...
+```
+
+### Variable names
+>The names of variables and data members are all lowercase, with underscores between words. Data members of classes (but not structs) additionally have trailing underscores. _(NOTE: consider this again?)_
+>Common variable name example:
+```cpp
+string table_name;  // OK - uses underscore.
+string tablename;   // OK - all lowercase.
+string tableName;   // Bad - mixed case.
+```
+>Class data member example:
+```cpp
+class TableInfo {
+private:
+        string table_name_;  // OK - underscore at end.
+        string tablename_;   // OK.
+        static Pool<TableInfo>* pool_;  // OK.
+};
+```
+
+### Constant names
+From kernel coding style, chapter xx:
+>Names of macros defining constants and labels in enums are capitalized.
+```cpp
+#define CONSTANT 0x12345
+```
+Enums are preferred when defining several related constants.
+
+### Function names
+From [Google C++ coding style, function names chapter](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html#Function_Names):
+
+Functions use CamelCase. Accessors and mutators (set and get functions) use snake_case(). _You should avoid using accessors and mutators in favor of direct member accessing, unless there is additional logic associated._
+
+### Namespace names
+>With named namespaces, choose the name based on the project, and possibly its path. Do not use a using-directive. Do not use inline namespaces. Namespace names are all lower-case, and based on project names and possibly their directory structure: google_awesome_project.
+
+### TLDR
+* Give descriptive names
+* Do not use abbrevations
+* Type names (classes, structs, typedefs and enums) use CamelCase
+* Variables use snake_case
+  * Class data members have trailing underscore_
