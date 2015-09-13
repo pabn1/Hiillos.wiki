@@ -75,7 +75,33 @@ default:
 
 ### Classes, structs and functions
 
-TBD.
+#### Functions
+From [Google C++ coding style, Function Declarations and Definitions chapter](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html#Function_Declarations_and_Definitions)
+
+>Return type on the same line as function name, parameters on the same line if they fit. Wrap parameter lists which do not fit on a single line as you would wrap arguments in a function call.
+
+>Functions look like this:
+```cpp
+ReturnType ClassName::FunctionName(Type par_name1, Type par_name2) {
+        DoSomething();
+        ...
+}
+```
+>If you have too much text to fit on one line:
+```cpp
+ReturnType LongClassName::ReallyReallyReallyLongFunctionName(
+        Type par_name1,  // 8 space indent
+        Type par_name2,
+        Type par_name3) {
+                DoSomething();  // 16 space indent
+                ...
+}
+```
+>The open parenthesis is always on the same line as the function name. There is never a space between the function name and the open parenthesis. There is never a space between the parentheses and the parameters.
+
+>The open curly brace is always at the end of the same line as the last parameter. The close curly brace is on the last line by itself.
+
+>All parameters should be aligned if possible.
 
 ### Spaces
 
@@ -258,3 +284,78 @@ to understand what you did 2 weeks from now.
 * They should fit to around ~50 lines
 * Maximum of 10 local variables
 * Separate functions with one blank line
+
+## Commenting and documenting
+
+### General
+
+From kernel coding style, chapter 8:
+
+>NEVER try to explain HOW your code works in a comment: it's much better to
+write the code so that the _working_ is obvious, and it's a waste of
+time to explain badly written code. Generally, you want your comments to tell WHAT your code does, not HOW.
+
+> Try to avoid putting comments inside a function body: if the
+function is so complex that you need to separately comment parts of it,
+you should probably go back to last chapter for a while.
+
+>Instead, put the comments at the head of the function, telling people what it does, and possibly WHY it does
+it. You can make small comments to note or warn about something particularly clever (or ugly), but try to avoid excess.
+
+>The style of comments is the C89 ```/* ... */``` style.
+The preferred style for long (multi-line) comments is
+```cpp
+	/*
+	 * This is the preferred style for multi-line
+	 * comments in the Linux kernel source code.
+	 * Please use it consistently.
+	 *
+	 * Description:  A column of asterisks on the left side,
+	 * with beginning and ending almost-blank lines.
+	 */
+```
+
+From [Google C++ coding style, File Comments chapter](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html#File_Comments):
+
+### File comments
+
+>Every file should have a comment at the top describing its contents.
+
+### Class comments
+
+>Every class definition should have an accompanying comment that describes what it is for and how it should be used.
+```cpp
+/**
+ * Iterates over the contents of a GargantuanTable.
+ * Sample usage:
+ *     GargantuanTableIterator* iterator = table->NewIterator();
+ *
+ *     for (iterator->Seek("foo"); !iterator->done(); iterator->Next()) {
+ *             process(iterator->key(), iterator->value());
+ *     }
+ *     delete iterator;
+ */
+class GargantuanTableIterator {
+        ...
+};
+```
+
+### Function comments
+
+### Variable comments
+>In general the actual name of the variable should be descriptive enough to give a good idea of what the variable is used for. But for doxygen we need to describe again in the comments lolol.
+
+### TODO comments
+>Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect.
+
+>TODOs should include the string TODO in all caps, followed by the name, e-mail address, or other identifier of the person with the best context about the problem referenced by the TODO.
+
+>A TODO is not a commitment that the person referenced will fix the problem.
+```cpp
+/* TODO(pabn1): Do this. */
+/* TODO(Jouni Mäkelä): Do that. */
+```
+
+### TLDR
+* Finish this chapter and this TLDR list
+* Add Doxygen stuff
