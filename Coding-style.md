@@ -2,7 +2,9 @@
 
 The coding style used in the project is a mix of [Google C++ coding style](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html) and the good old [Linux kernel coding style](https://www.kernel.org/doc/Documentation/CodingStyle), with [Doxygen annotations](http://www.stack.nl/~dimitri/doxygen/manual/docblocks.html). This page will reference the highlights of the standards we are using in the project.
 
-## Indentation
+## Formatting
+
+### Indentation
 
 From kernel coding style, chapter 1 and 2:
 
@@ -38,14 +40,14 @@ are placed substantially to the right. The same applies to function headers
 with a long argument list. However, never break user-visible strings such as
 printk messages, because that breaks the ability to grep for them.
 
-### TLDR
+#### TLDR
 * Use tabs that are 8 characters in length
 * Length of line is 80 columns
 * Break long statements to sensible chunks
 
-## Placing braces and spaces
+### Placing braces and spaces
 
-### Control structures
+#### Control structures
 >Unlike the indent size, there are few technical reasons to
 choose one placement strategy over the other, but the preferred way, as
 shown to us by the prophets Kernighan and Ritchie, is to put the opening
@@ -73,9 +75,9 @@ default:
 }
 ```
 
-### Classes, structs and functions
+#### Classes, structs and functions
 
-#### Functions
+##### Functions
 From [Google C++ coding style, Function Declarations and Definitions chapter](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html#Function_Declarations_and_Definitions)
 
 >Return type on the same line as function name, parameters on the same line if they fit. Wrap parameter lists which do not fit on a single line as you would wrap arguments in a function call.
@@ -103,7 +105,7 @@ ReturnType LongClassName::ReallyReallyReallyLongFunctionName(
 
 >All parameters should be aligned if possible.
 
-### Spaces
+#### Spaces
 
 From kernel coding style chapter 3.1:
 
@@ -152,11 +154,12 @@ such as any of these:
 ```cpp
 	++  --
 ```
->and no space around the '.' and "->" structure member operators.
+>and no space around the ```.``` and ```->``` structure member operators.
 
 >Do not leave trailing whitespace at the ends of lines.
+Configure your editor of choice to remove trailing spaces.
 
-### TLDR
+#### TLDR
 * Opening brace last on the line, closing brace first
 * So use a space after these keywords
   * if, switch, case, for, do, while
@@ -226,7 +229,7 @@ private:
 ```
 
 ### Constant names
-From kernel coding style, chapter xx:
+From kernel coding style, chapter 12:
 >Names of macros defining constants and labels in enums are capitalized.
 ```cpp
 #define CONSTANT 0x12345
@@ -236,7 +239,9 @@ Enums are preferred when defining several related constants.
 ### Function names
 From [Google C++ coding style, function names chapter](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html#Function_Names):
 
-Functions use CamelCase. Accessors and mutators (set and get functions) use snake_case(). _You should avoid using accessors and mutators in favor of direct member accessing, unless there is additional logic associated._
+>Functions use CamelCase. Accessors and mutators (set and get functions) use snake_case().
+
+Avoid using accessors and mutators in favor of direct member accessing, unless there is additional logic associated.
 
 ### Namespace names
 >With named namespaces, choose the name based on the project, and possibly its path. Do not use a using-directive. Do not use inline namespaces. Namespace names are all lower-case, and based on project names and possibly their directory structure: google_awesome_project.
@@ -249,7 +254,15 @@ _Not finished_
 * Variables use snake_case
   * Class data members have trailing underscore_
 
-## Functions
+## Classes
+
+From [Google C++ coding style, Classes chapter](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html#Classes):
+
+>Avoid doing complex initialization in constructors (in particular, initialization that can fail or that requires virtual method calls). If your object requires non-trivial initialization, consider using a factory function or Init() method.
+
+>Structs should be used for passive objects that carry data, and may have associated constants, but lack any functionality other than access/setting the data members. The accessing/setting of fields is done by directly accessing the fields rather than through method invocations.
+
+### Functions
 
 From kernel coding style, chapter 6:
 >Functions should be short and sweet, and do just one thing.  They should
@@ -280,8 +293,9 @@ to understand what you did 2 weeks from now.
 >In source files, separate functions with one blank line.
 
 ### TLDR
+* Avoid doing complex initialization in constructors
 * Functions are short and do just one thing
-* They should fit to around ~50 lines
+* They should fit to around ~40-50 lines of code
 * Maximum of 10 local variables
 * Separate functions with one blank line
 
