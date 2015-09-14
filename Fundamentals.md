@@ -8,3 +8,5 @@
   * Naming
 * Code portability
   * Should compile on Windows, Linux and OSX
+
+Obligatory list of buzzwords: Modularity, separation of concern, KISS, DRY.
