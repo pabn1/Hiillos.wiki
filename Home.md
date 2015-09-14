@@ -3,6 +3,8 @@ Welcome to the Hiillos wiki!
 Wiki todo:
 * Git commit standards
   * When, what, messages
+  * Branching
+  * Issue tracking
 * Coding standards
   * Table of conents
   * File name conventions
@@ -13,3 +15,4 @@ Wiki todo:
   * Full use of smart pointers
   * RAII
   * Full use of STL containers
+  * Solving HEAD issues
