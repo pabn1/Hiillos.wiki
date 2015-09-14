@@ -1,7 +1,9 @@
-Welcome to the Hiillos wiki!
+# Welcome
 
-Wiki todo:
-* Git commit standards
+Hiillos is yet another 2D game engine.
+
+## Wiki todo
+* Git practices
   * When, what, messages
   * Branching
   * Issue tracking
