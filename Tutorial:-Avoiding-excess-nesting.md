@@ -1,5 +1,7 @@
 # Tutorial: Avoiding excess nesting
 
+** This tutorial hasn't been finished **
+
 >Now, some people will claim that having 8-character indentations makes
 the code move too far to the right, and makes it hard to read on a
 80-character terminal screen.  The answer to that is that if you need
@@ -19,3 +21,4 @@ Defensive coding style, returning early.
 One level of indentation per method. I know what you are thinking; when we have to do a loop, and then make a subloop, we are already at 3 levels of indentation! So this just isn't practical, right?
 
 ## TLDR
+* Spoiler, it is practical
