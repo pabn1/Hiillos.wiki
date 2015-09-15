@@ -9,15 +9,16 @@ more than 3 levels of indentation, you're screwed anyway, and should fix
 your program.
 
 ## Motivation
-* Functions should be short
-* Functions should do ONE THING!
 
-As you add more indents to your code, you add more nested logic and your code gets harder to understand. It's more about being able to maintain rather than compile, process, or perform optimally. I also think that each level of indentation typically means you're doing another thing.
+Functions should be kept short and more importantly **do one thing**.
 
-* Use as few levels of indentation as possible in each method
+As you add more indents to your code, you add more nested logic and your code gets harder to understand. It's more about being able to maintain rather than compile, process, or perform optimally. Nested control structures in a method are a signal that you're working at multiple level of abstraction, and that means you’re doing more than one thing.
+
+Most of the time, you can't easily understand the code without _compiling_ it in your head, especially if you have various conditions at different level, or a loop in another loop.
+
+As a general rule of thumb, use as few levels of indentation as possible in each method. Here we figure out how.
 
 ## Strategies
-
 
 ### Don't use "Else" keyword
 * Early return
@@ -78,7 +79,7 @@ private:
 };
 ```
 
-You can often see this in the wild ([at least in the web industry](https://i.imgur.com/BtjZedW.jpg)). Sure, the code works, but it can be very hard to interpret, which is because of the nested `if`-statements. The task isn't very complicated, but we are not looking very good here - imagine if we had even more checks! Let's try to improve this;
+You can often see this in the wild ([at least in the web industry](https://i.imgur.com/BtjZedW.jpg)). Sure, the code works, but it can be very hard to interpret, which is a symptom of the nested `if`-statements. The task isn't very complicated, but we are not looking very good here - imagine if we had even more checks! Let's try to improve this;
 
 #### Example (fixed)
 
@@ -128,20 +129,28 @@ private:
         int max_weight_;
 };
 ```
-Here we go, way more readable. Using the defensive approach, we can get rid of the nesting.
+Here we go, way more readable. An easy way to remove the else keyword is to rely on the early return solution. The `return` isn't the solution by itself, but checking for errors is. The `return` could be replaced by throwing an exception, having an assert or logging and returning and so on.
+
+_Also note that the classes would be separated to different files, which would free one level of indentation and we could fit our messages to one line._
 
 ### Extracting to methods
+
 http://blogs.msdn.com/b/cellfish/archive/2009/08/16/object-calisthenics-rule-1-use-one-level-of-indentation-per-method.aspx
 
 https://sourcemaking.com/refactoring/extract-method
 
-* Extract methods to their own functions
+* Function should do only one thing
+* Even if your long function works perfectly now, someone modifying it in a few months may add new behavior. This could result in bugs that are hard to find. Keeping your functions short and simple makes it easier for other people to read and modify your code.
 * Someone might say that this is just another level of indirection
   * The function is now harder to understand because it uses other functions
   * This is only true if the method names are poorly named
   * The function 'FormatRow' _actually formats a row_, thats what it does
 * Now someone might say that more methods means bad performance
   * Good old saying; Premature optimization is evil
+
+In [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth)'s paper Structured Programming with GoTo Statements", he wrote:
+>Programmers waste enormous amounts of time thinking about, or worrying about, the speed of noncritical parts of their programs, and these attempts at efficiency actually have a strong negative impact when debugging and maintenance are considered. We should forget about small efficiencies, say about 97% of the time: **premature optimization is the root of all evil.**.
+
     * Do the optimization after profiling and where its needed
     * Readability and maintainability should **always** be more important
   * Believe in the compilers ability to optimize code for you
@@ -151,7 +160,7 @@ https://sourcemaking.com/refactoring/extract-method
 ## Summary
 As you can imagine, sometimes you have no choice but have quite deep levels of indentation, but almost always it is a [code smell](https://en.wikipedia.org/wiki/Code_smell).
 
-[As stated in the Hiillos coding style page](https://github.com/pabn1/Hiillos/wiki/Coding-style#indentation), we use tabs that are 8 character in length.
+[As stated in the Hiillos coding style page](https://github.com/pabn1/Hiillos/wiki/Coding-style#indentation), we use tabs that are 8 character in length and maximum line width of 80. This is also a tool to help you
 
 ## TLDR
 * Never use `else`-keyword
