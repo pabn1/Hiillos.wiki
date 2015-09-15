@@ -22,6 +22,4 @@ Hiillos is yet another 2D game engine.
   * Git: Solving HEAD issues
 
 ## Decisions to make
-* Accessors and mutators?
-  * Also affects class member naming (no trailing underscore)
 * File names and namespacing
