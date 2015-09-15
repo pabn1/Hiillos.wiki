@@ -150,6 +150,8 @@ As you can imagine, in rare cases you have no choice but to have quite deep leve
 
 [As stated in the Hiillos coding style page](https://github.com/pabn1/Hiillos/wiki/Coding-style#indentation), we use tabs that are 8 character in length and maximum line width of 80. This is also a tool to help you to keep your nestings in appropriate levels, likewise as keeping functions under 50 lines of code.
 
+All in all, everything here comes down to trying make the code simpler. Often times these problems can also be solved by using Strategy, State, Command, Decorator, Composite or other patterns. Of course, if your algorithm isn't sufficiently complicated to justify a pattern, refactoring to one will only complicate your design. Tools given in this tutorial should be your first attempts.
+
 ## TLDR
 * Never use `else`-keyword
 * Use defensive coding approach
@@ -158,10 +160,11 @@ As you can imagine, in rare cases you have no choice but to have quite deep leve
 * Extract functions to smaller ones
   * Try to ensure that each method does exactly one thing
   * More than 4 or 5 nested if/switch/loop/try-statements should be extracted into their own functions
+* If none above works, try to find a design pattern that suits
 
 ### Todo
 * Methods or functions consistency
 * Proofread
 * Extracting to methods title
 * Extracting to methods example
-* Finish summary
+* ' consistency
