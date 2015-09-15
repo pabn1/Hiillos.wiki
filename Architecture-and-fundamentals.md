@@ -1,10 +1,17 @@
 # Engine architecture
 
+Build engine with ECS pattern. Offer tools to build game easily and give reasonably big control for the developer to decide rest of the design. Purpose is not to offer many out of the box solutions.
+
+[Component pattern](http://gameprogrammingpatterns.com/component.html)
+[Entity component system](https://programmers.stackexchange.com/questions/211708/is-the-entity-component-system-architecture-object-oriented-by-definition)
+
 * Core initialization
-* Windows
-* Configuration
+  * SDL Initialization (or OpenGL?)
+  * Windows
+  * Configuration
 * Input
   * Keyboard, mouse, controller
+  * [Command pattern](http://gameprogrammingpatterns.com/command.html)
 * Text
 * Sound
 * State / Scene management
