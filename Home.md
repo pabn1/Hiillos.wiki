@@ -15,6 +15,7 @@ Hiillos is yet another 2D game engine.
   * Decoupling patterns
     * Avoiding too many constructor parameters
     * Tell, dont ask
+    * Accessors and mutators? Public or private?
   * Git: Solving merge conflicts
   * Full use of smart pointers
   * RAII
