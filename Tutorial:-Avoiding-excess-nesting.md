@@ -21,13 +21,10 @@ As a general rule of thumb, use as few levels of indentation as possible in each
 ## Strategies
 
 ### Don't use `else` keyword
-* Early return
-  * The condition can be either optimistic
-    * meaning you have conditions for your error cases and the rest of your method follows the default scenario
-  * or you can adopt a **defensive approach** (link to defensive programming here)
-    * meaning you put default scenario into a condition
-      * if its not satisfied, then you return an error status
-    * this is often better, since it prevents potential issues you didn't think about
+
+In conditional statements, the condition can be either optimistic, meaning you have conditions for your error cases and the rest of your method follows the default or you can adopt a **defensive approach**, meaning you put default scenario into a condition, if its not satisfied, then you return an error status. The latter is often better, since it prevents potential issues you didn't think about. _These occurances can happen when we have multiple states and all of the sudden we receive a state we didn't think about._
+
+Let's start with something simpler.
 
 #### Example (wrong)
 
