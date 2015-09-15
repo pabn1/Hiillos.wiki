@@ -135,32 +135,23 @@ _Also note that the classes would be separated to different files, which would f
 
 ### Extracting to methods
 
-http://blogs.msdn.com/b/cellfish/archive/2009/08/16/object-calisthenics-rule-1-use-one-level-of-indentation-per-method.aspx
+The other way to prevent nesting is to extract methods to smaller ones.
 
-https://sourcemaking.com/refactoring/extract-method
+Even if your long function works perfectly now, someone modifying it in a few months may add new behavior. This could result in bugs that are hard to find. Keeping your functions short and simple makes it easier for other people to read and modify your code.
 
-* Function should do only one thing
-* Even if your long function works perfectly now, someone modifying it in a few months may add new behavior. This could result in bugs that are hard to find. Keeping your functions short and simple makes it easier for other people to read and modify your code.
-* Someone might say that this is just another level of indirection
-  * The function is now harder to understand because it uses other functions
-  * This is only true if the method names are poorly named
-  * The function 'FormatRow' _actually formats a row_, thats what it does
-* Now someone might say that more methods means bad performance
-  * Good old saying; Premature optimization is evil
+Someone might say that this is just another level of indirection; the function is now harder to understand because it uses other functions. This is only true if the methods are poorly named. In this example, the function `whatever function` _acutally <whatever it does>_, that's what it does!
 
-In [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth)'s paper Structured Programming with GoTo Statements", he wrote:
->Programmers waste enormous amounts of time thinking about, or worrying about, the speed of noncritical parts of their programs, and these attempts at efficiency actually have a strong negative impact when debugging and maintenance are considered. We should forget about small efficiencies, say about 97% of the time: **premature optimization is the root of all evil.**.
+Now someone might say that more methods means bad performance. In [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth)'s paper "Structured Programming with GoTo Statements", he wrote:
+>Programmers waste enormous amounts of time thinking about, or worrying about, the speed of noncritical parts of their programs, and these attempts at efficiency actually have a strong negative impact when debugging and maintenance are considered. We should forget about small efficiencies, say about 97% of the time: **premature optimization is the root of all evil**.
 
-    * Do the optimization after profiling and where its needed
-    * Readability and maintainability should **always** be more important
-  * Believe in the compilers ability to optimize code for you
+The paper was published in December 1974, which is quite a while ago. These days we have very powerful compilers and we should believe in the compilers ability to optimize the code for you.
 
-** Find a good example here! Probably from Angry Castle sources. **
+If there is a need for an optimization, profiling comes first and we define the bottlenecks and optimize those. Therefore, readability and maintainability comes always first.
 
 ## Summary
-As you can imagine, sometimes you have no choice but have quite deep levels of indentation, but almost always it is a [code smell](https://en.wikipedia.org/wiki/Code_smell).
+As you can imagine, in rare cases you have no choice but to have quite deep levels of indentation, but almost always it is a [code smell](https://en.wikipedia.org/wiki/Code_smell).
 
-[As stated in the Hiillos coding style page](https://github.com/pabn1/Hiillos/wiki/Coding-style#indentation), we use tabs that are 8 character in length and maximum line width of 80. This is also a tool to help you
+[As stated in the Hiillos coding style page](https://github.com/pabn1/Hiillos/wiki/Coding-style#indentation), we use tabs that are 8 character in length and maximum line width of 80. This is also a tool to help you to keep your nestings in appropriate levels, likewise as keeping functions under 50 lines of code.
 
 ## TLDR
 * Never use `else`-keyword
@@ -169,5 +160,4 @@ As you can imagine, sometimes you have no choice but have quite deep levels of i
     * Return early
 * Extract functions to smaller ones
   * Try to ensure that each method does exactly one thing
-    * Deep nesting can occur if one function is doing too much
-  * As a rule of thumb, more than 4 or 5 nested if/switch/loop/try statements should be extracted into their own functions
+  * More than 4 or 5 nested if/switch/loop/try-statements should be extracted into their own functions
