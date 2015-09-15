@@ -158,3 +158,10 @@ As you can imagine, in rare cases you have no choice but to have quite deep leve
 * Extract functions to smaller ones
   * Try to ensure that each method does exactly one thing
   * More than 4 or 5 nested if/switch/loop/try-statements should be extracted into their own functions
+
+### Todo
+* Methods or functions consistency
+* Proofread
+* Extracting to methods title
+* Extracting to methods example
+* Finish summary
