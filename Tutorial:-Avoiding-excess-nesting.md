@@ -20,7 +20,7 @@ As a general rule of thumb, use as few levels of indentation as possible in each
 
 ## Strategies
 
-### Don't use "Else" keyword
+### Don't use `else` keyword
 * Early return
   * The condition can be either optimistic
     * meaning you have conditions for your error cases and the rest of your method follows the default scenario
