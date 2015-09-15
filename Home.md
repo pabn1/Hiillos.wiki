@@ -10,16 +10,18 @@ Hiillos is yet another 2D game engine.
 * Coding standards
   * Table of contents
   * Doxygen related
-* Editors
-  * File templates
-  * Code style
 * Tutorials
   * Avoiding excessive nesting
   * Decoupling patterns
+    * Avoiding too many constructor parameters
+    * Tell, dont ask
+  * Git: Solving merge conflicts
   * Full use of smart pointers
   * RAII
   * Full use of STL containers
-  * Git: Solving HEAD issues
+* Maybe: Editors
+  * File templates
+  * Code style
 
 ## Decisions to make
 * File names and namespacing
