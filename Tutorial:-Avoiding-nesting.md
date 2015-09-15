@@ -1,4 +1,4 @@
-# Tutorial: Avoiding excessive nesting
+# Tutorial: Avoiding nesting
 
 Theme: readability, maintainability, code quality
 
