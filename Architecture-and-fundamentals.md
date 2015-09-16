@@ -12,23 +12,29 @@ Build engine with ECS pattern. Offer tools to build game _easily_ and give reaso
 * Input
   * Keyboard, mouse, controller
   * [Command pattern](http://gameprogrammingpatterns.com/command.html)
-* Text
-* Sound
-* State / Scene management
-* Assets
 * Textures and animation
-* Entities
 * Levels
 * Camera
-* Particle system
+
+***
 
 * Player
-* AI
-  * Pathfinding
-  * Behavior
 * UI
   * Menu
   * Bar-element
+* Entities
+* Text
+* Sound
+
+***
+
+* Particle system
+* State / Scene management
+* AI
+  * Pathfinding
+  * Behavior
+* Assets
+* Core initialization
 
 # Fundamentals
 
