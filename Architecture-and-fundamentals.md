@@ -6,7 +6,7 @@ Build engine with ECS pattern. Offer tools to build game _easily_ and give reaso
 [Entity component system](https://programmers.stackexchange.com/questions/211708/is-the-entity-component-system-architecture-object-oriented-by-definition)
 
 * Core initialization
-  * SDL Initialization (or OpenGL?)
+  * SDL and OpenGL initialization
   * Windows
   * Configuration
 * Input
