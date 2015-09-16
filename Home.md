@@ -20,9 +20,7 @@ Hiillos is yet another 2D game engine.
   * Full use of smart pointers
   * RAII
   * Full use of STL containers
-* Maybe: Editors
-  * File templates
-  * Code style
+* Provide astyle configuration with code style settings!
 
 ## Decisions to make
 * File names and namespacing
