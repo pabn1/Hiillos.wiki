@@ -2,6 +2,8 @@
 
 The coding style used in the project is a mix of [Google C++ coding style](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html) and the good old [Linux kernel coding style](https://www.kernel.org/doc/Documentation/CodingStyle), with [Doxygen annotations](http://www.stack.nl/~dimitri/doxygen/manual/docblocks.html). This page will reference the highlights of the standards we are using in the project.
 
+Respect [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md).
+
 ## Formatting
 
 ### Indentation
