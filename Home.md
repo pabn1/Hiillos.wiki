@@ -17,8 +17,7 @@ Hiillos is yet another 2D game engine.
     * Tell, dont ask
     * Accessors and mutators? Public or private?
   * Git: Solving merge conflicts
-  * Full use of smart pointers
-  * RAII
+  * Smart pointers and RAII
   * Full use of STL containers
 * Provide astyle configuration with code style settings!
 
