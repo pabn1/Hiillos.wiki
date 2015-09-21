@@ -19,7 +19,6 @@ Hiillos is yet another 2D game engine.
   * Git: Solving merge conflicts
   * Smart pointers and RAII
   * Full use of STL containers
-* Provide astyle configuration with code style settings!
 
 ## Decisions to make
 * File names and namespacing
