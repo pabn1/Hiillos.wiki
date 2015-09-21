@@ -9,7 +9,8 @@ Respect [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/m
 ### Astyle
 
 You can easily apply (most) styles with following astyle options:
-``astyle --style=linux --indent=tab=8 --indent-labels --break-blocks --pad-oper --pad-header --unpad-paren --align-pointer=name --align-reference=name --add-brackets --close-templates --max-code-length=80 --lineend=linux --recursive ./sources/*.cpp ./include/*.h
+
+``astyle --style=linux --indent=tab=8 --indent-labels --break-blocks --pad-oper --pad-header --unpad-paren --align-pointer=name --align-reference=name --add-brackets --close-templates --max-code-length=80 --lineend=linux --recursive ./sources/*.cpp ./include/*.h```
 
 ### Indentation
 
