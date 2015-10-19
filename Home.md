@@ -11,11 +11,11 @@ Hiillos is yet another 2D game engine.
   * Table of contents
   * Doxygen related
 * Tutorials
-  * Avoiding excessive nesting
-  * Decoupling patterns
-    * Avoiding too many constructor parameters
-    * Tell, dont ask
-    * Accessors and mutators? Public or private?
+  * _(Avoiding excessive nesting)_
+  * _(Decoupling patterns)_
+    * _(Avoiding too many constructor parameters)_
+    * _(Tell, dont ask)_
+    * _(Accessors and mutators? Public or private?)_
   * Git: Solving merge conflicts
   * Smart pointers and RAII
   * Full use of STL containers
