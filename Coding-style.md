@@ -203,7 +203,7 @@ int cstmr_id;              // Deletes internal letters.
 ```
 
 ### File names
-TBD
+Filenames should be CamelCase with first letter being capitalized. C++ files should end in .cpp and header files should end in .h.
 
 ### Type Names
 >The names of all types — classes, structs, typedefs, and enums — have the same naming convention. Type names should start with a capital letter and have a capital letter for each new word. No underscores.
@@ -255,7 +255,6 @@ Avoid using accessors and mutators in favor of direct member accessing, unless t
 >With named namespaces, choose the name based on the project, and possibly its path. Do not use a using-directive. Do not use inline namespaces. Namespace names are all lower-case, and based on project names and possibly their directory structure: google_awesome_project.
 
 ### TLDR
-_Not finished_
 * Give descriptive names
 * Do not use abbrevations
 * Type names (classes, structs, typedefs and enums) use CamelCase
@@ -337,25 +336,44 @@ The preferred style for long (multi-line) comments is
 	 */
 ```
 
-From [Google C++ coding style, File Comments chapter](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html#File_Comments):
+However, do not be unnecessarily verbose or state the completely obvious.
 
 ### File comments
-
+From [Google C++ coding style, File Comments chapter](https://google-styleguide.googlecode.com/svn/trunk/cppguide.html#File_Comments):
 >Every file should have a comment at the top describing its contents.
+
+```cpp
+/**
+ * @file file_name.h
+ * @brief Brief description of the file.
+ * 
+ * Here we can tell about this function more specifically.
+ * This section can be left empty, if there is nothing to say.
+ *
+ * @todo What is to be done.
+ * @bug If there is a bug.
+ */
+```
 
 ### Class comments
 
 >Every class definition should have an accompanying comment that describes what it is for and how it should be used.
 ```cpp
 /**
- * Iterates over the contents of a GargantuanTable.
+ * @brief Iterates over the contents of a GargantuanTable.
+ * 
+ * Here we can tell about this function more specifically.
+ * This section can be left empty, if there is nothing to say.
+ *
  * Sample usage:
+ * @code
  *     GargantuanTableIterator* iterator = table->NewIterator();
  *
  *     for (iterator->Seek("foo"); !iterator->done(); iterator->Next()) {
  *             process(iterator->key(), iterator->value());
  *     }
  *     delete iterator;
+ * @endcode
  */
 class GargantuanTableIterator {
         ...
@@ -363,9 +381,25 @@ class GargantuanTableIterator {
 ```
 
 ### Function comments
+>Every function declaration should have comments immediately preceding it that describe what the function does. These comments should be descriptive ("Opens the file") rather than imperative ("Open the file"); the comment describes the function, it does not tell the function what to do. In general, these comments do not describe how the function performs its task.
+
+These documentation blocks are used in the **header files**.
+
+```cpp
+/**
+ * @brief Short explanation what the function does.
+ * 
+ * Here we can tell about this function more specifically.
+ * This section can be left empty, if there is nothing to say.
+ *
+ * @param  param_name   Description of the parameter.
+ * @param  param_name2  Description of the parameter.
+ * @return type         Description of returned value.
+ */
+```
 
 ### Variable comments
->In general the actual name of the variable should be descriptive enough to give a good idea of what the variable is used for. But for doxygen we need to describe again in the comments lolol.
+>In general the actual name of the variable should be descriptive enough to give a good idea of what the variable is used for.
 
 ### TODO comments
 >Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect.
@@ -379,5 +413,13 @@ class GargantuanTableIterator {
 ```
 
 ### TLDR
-* Finish this chapter and this TLDR list
-* Add Doxygen stuff
+* Explain WHAT your code does, not HOW
+* Don't explain the obvious
+* Avoid putting comments in the function body
+* Use C89-style `/* Multi-line comments */`
+* Every header file should have a comment at the top describing its contents.
+* Every class definition should have a comment that describes
+    * What it is for
+    * How it should be used
+* Every function should have a comment that describes what it does
+* **Use Doxygen annotations**
