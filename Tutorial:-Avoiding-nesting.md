@@ -10,9 +10,9 @@ your program.
 
 ## Motivation
 
-Functions should be kept short and more importantly **do one thing**.
+Functions and methods should be kept short and more importantly **do one thing**.
 
-As you add more indents to your code, you add more nested logic and your code gets harder to understand. It's more about being able to maintain rather than compile, process, or perform optimally. Nested control structures in a method are a signal that you're working at multiple level of abstraction, and that means you’re doing more than one thing.
+As you add more indents to your code, you add more nested logic and your code gets harder to understand. It's more about being able to maintain rather than compile, process, or perform optimally. Nested control structures in a method are a signal that you're working at multiple level of abstraction, and that means you're doing more than one thing.
 
 Most of the time, you can't easily understand the code without _compiling_ it in your head, especially if you have various conditions at different level, or a loop in another loop.
 
@@ -126,7 +126,7 @@ private:
         int max_weight_;
 };
 ```
-Here we go, way more readable. An easy way to remove the else keyword is to rely on the early return solution. The `return` isn't the solution by itself, but checking for errors is. The `return` could be replaced by throwing an exception, having an assert or logging and returning and so on.
+There we go, way more readable. An easy way to remove the else keyword is to rely on the early return solution. The `return` isn't the solution by itself, but checking for errors is. The `return` could be replaced by throwing an exception, having an assert or logging and returning and so on.
 
 _Also note that the classes would be separated to different files, which would free one level of indentation and we could fit our messages to one line._
 
@@ -134,9 +134,9 @@ _Also note that the classes would be separated to different files, which would f
 
 The other way to prevent nesting is to extract methods to smaller ones.
 
-Even if your long function works perfectly now, someone modifying it in a few months may add new behavior. This could result in bugs that are hard to find. Keeping your functions short and simple makes it easier for other people to read and modify your code.
+Even if your long method works perfectly now, someone modifying it in a few months may add new behavior. This could result in bugs that are hard to find. Keeping your methods short and simple makes it easier for other people to read and modify your code.
 
-Someone might say that this is just another level of indirection; the function is now harder to understand because it uses other functions. This is only true if the methods are poorly named. In this example, the function `whatever function` _acutally <whatever it does>_, that's what it does!
+Someone might say that this is just another level of indirection; the method is now harder to understand because it uses other methods. This is only true if the methods are poorly named.
 
 Now someone might say that more methods means bad performance. In [Donald Knuth](https://en.wikipedia.org/wiki/Donald_Knuth)'s paper "Structured Programming with GoTo Statements", he wrote:
 >Programmers waste enormous amounts of time thinking about, or worrying about, the speed of noncritical parts of their programs, and these attempts at efficiency actually have a strong negative impact when debugging and maintenance are considered. We should forget about small efficiencies, say about 97% of the time: **premature optimization is the root of all evil**.
@@ -148,23 +148,19 @@ If there is a need for an optimization, profiling comes first and we define the 
 ## Summary
 As you can imagine, in rare cases you have no choice but to have quite deep levels of indentation, but almost always it is a [code smell](https://en.wikipedia.org/wiki/Code_smell).
 
-[As stated in the Hiillos coding style page](https://github.com/pabn1/Hiillos/wiki/Coding-style#indentation), we use tabs that are 8 character in length and maximum line width of 80. This is also a tool to help you to keep your nestings in appropriate levels, likewise as keeping functions under 50 lines of code.
+[As stated in the Hiillos coding style page](https://github.com/pabn1/Hiillos/wiki/Coding-style#indentation), we use tabs that are 8 character in length and maximum line width of 80. This is also a tool to help you to keep your nestings in appropriate levels, likewise as keeping methods under 50 lines of code.
 
-All in all, everything here comes down to trying make the code simpler. Often times these problems can also be solved by using Strategy, State, Command, Decorator, Composite or other patterns. Of course, if your algorithm isn't sufficiently complicated to justify a pattern, refactoring to one will only complicate your design. Tools given in this tutorial should be your first attempts.
+All in all, everything here comes down to trying make the code simpler. Often times these problems can also be solved by using Strategy, Command, Composite or similar patterns. Of course, if your algorithm isn't sufficiently complicated to justify a pattern, refactoring to one will only complicate your design. Tools given in this tutorial should be your first attempts.
 
 ## TLDR
 * Never use `else`-keyword
 * Use defensive coding approach
-  * Have the error cases at the top of the function
+  * Have the error cases at the top of the method
     * Return early
-* Extract functions to smaller ones
+* Extract methods to smaller ones
   * Try to ensure that each method does exactly one thing
-  * More than 4 or 5 nested if/switch/loop/try-statements should be extracted into their own functions
+  * More than 4 or 5 nested if/switch/loop/try-statements should be extracted into their own methods
 * If none above works, try to find a design pattern that suits
 
 ### Todo
-* Methods or functions consistency
-* Proofread
-* Extracting to methods title
 * Extracting to methods example
-* ' consistency
