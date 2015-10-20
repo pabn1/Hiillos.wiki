@@ -15,8 +15,8 @@ Engine will be build around [Entity component system](https://programmers.stacke
 * Levels
   * TMX-parser
   * Flexible; add more drivers later
-* Camera / viewport
-* Assets cache / resource manager
+* Camera
+* Assets manager
 
 ***
 
