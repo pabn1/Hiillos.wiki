@@ -14,6 +14,12 @@ Engine will be build around [Entity component system](https://programmers.stacke
   * Flexible; add more drivers later
 * Assets manager
   * Textures and animation
+* Game event management
+  * [Observer pattern](http://gameprogrammingpatterns.com/observer.html)
+  * [Event queue](http://gameprogrammingpatterns.com/event-queue.html)
+  * Quest system
+  * Events
+  * Achievements etc
 
 ***
 
