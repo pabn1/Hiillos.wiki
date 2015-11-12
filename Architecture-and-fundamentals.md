@@ -4,19 +4,16 @@ Engine will be build around [Entity component system](https://programmers.stacke
 
 **Must have**
 
-* SFML
-  * Should probably fork this
+* SFML fork
 * Configuration
-  * JSON? libconfig?
+  * JSON
 * Input
   * [Command pattern](http://gameprogrammingpatterns.com/command.html)
-  * Component / command pattern
-* Textures and animation
 * Levels
   * TMX-parser
   * Flexible; add more drivers later
-
 * Assets manager
+  * Textures and animation
 
 ***
 
