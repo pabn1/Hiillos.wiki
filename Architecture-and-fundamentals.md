@@ -15,7 +15,7 @@ Engine will be build around [Entity component system](https://programmers.stacke
 * Levels
   * TMX-parser
   * Flexible; add more drivers later
-* Camera
+
 * Assets manager
 
 ***
@@ -51,6 +51,8 @@ From SFML
 * Text and fonts
 * SFX
   * Sound and music
+* Camera
+  * Sf::View
 
 # Fundamentals
 
