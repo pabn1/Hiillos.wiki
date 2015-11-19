@@ -10,8 +10,7 @@ Engine will be build around [Entity component system](https://programmers.stacke
 * Input
   * [Command pattern](http://gameprogrammingpatterns.com/command.html)
 * Levels
-  * TMX-parser
-  * Flexible; add more drivers later
+  * Overlap2D runtime
 * Assets manager
   * Textures and animation
 * Game event management
