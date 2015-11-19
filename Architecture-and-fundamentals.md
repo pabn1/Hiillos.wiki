@@ -23,6 +23,8 @@ Engine will be build around [Entity component system](https://programmers.stacke
 ***
 
 **Should have**
+* Property manager
+* Saving
 * Player
 * UI
   * Menu
