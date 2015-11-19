@@ -29,7 +29,7 @@ Engine will be build around [Entity component system](https://programmers.stacke
   * Bar-element
 * Base entities
   * Fully abstract class, all other entities extend this class
-  * Common methods and members  
+  * Common methods and members, Box2D
     * Position (X, Y)
     * Velocity
     * Acceleration
