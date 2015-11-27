@@ -1,3 +1,10 @@
+# November 27th
+Yesterday we discussed the implementation of an event system to the game engine and also possible need for analytics system. This would provide us with test data which would be useful when other people play the game. It would allow us to see how people play the game, what sort of mechanics they mostly use, what they don't use, and what are the easiest and hardest spots of the game. This helps us to design the flow of the game. It needs to be challenging enough at all times but not so difficult that it becomes frustrating.
+
+The event system of the game engine seems like a tricky thing to do. It would mainly have mechanics in the game respond to events that are fired when something is the game happens. It is yet unsure if the inputs are going to be handled as events.
+
+Finally, we went over the scene system once again. We need to be able to make a simple game with the engine at this point and we want to have the game engine to be able to respond to all the challenges that making a simple game persents. In the first game we would have scenes for game, menu, and scores. Maybe at some point we will have options for changing controls and audio settings. At this moment making of the game takes still a lot of time and we need to fiddle a lot of things around but I'm confident that in Ludum Dare we will have an engine that's able to handle most challenges head on.
+
 # November 20th
 Yesterday we were discussing about the scene manager. The idea with that one is that all scenes, such as game, manual, splash, and inventory are going to be stored in a container and whenever a scene is exited it is removed from the container.
 
