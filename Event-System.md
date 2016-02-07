@@ -9,3 +9,10 @@
 * Player breaks a part of the level revealing a weird artifact. This makes the PC say a line and add an entry to his journal.
 * Player walks into a cave and a rock drops from the ceiling. Time slows down to give the player more time to react.
 * Player walks into a room and a boss fight triggers.
+* At the introduction level the player continuously runs into an enemy which makes the game display a tutorial message on how to jump.
+* Playing an audio file.
+* Displaying a message.
+* Changing music.
+* Player walks into a room full of statues. When he's in the middle of the room, the statues turn into monsters.
+* Nightfall gives the enemies special powers.
+* 
