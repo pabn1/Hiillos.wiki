@@ -15,4 +15,11 @@
 * Changing music.
 * Player walks into a room full of statues. When he's in the middle of the room, the statues turn into monsters.
 * Nightfall gives the enemies special powers.
-* 
+* An NPC gives the player an item.
+* NPC starts talking to the player.
+* Player throws a response.
+* Player says something as a response to what's going on around.
+* Control is taken away from the player.
+* Play player animation.
+* Fade to black.
+* Fade out music.
