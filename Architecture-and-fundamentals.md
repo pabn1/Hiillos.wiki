@@ -68,5 +68,6 @@ From SFML
   * Naming
 * Code portability
   * Should compile on Windows, Linux and OSX
+* You only pay for what you use
 
 Obligatory list of buzzwords: Modularity, separation of concern, KISS, DRY.
