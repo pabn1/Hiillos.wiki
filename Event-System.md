@@ -1,5 +1,11 @@
 # Things happening in the game
 
+NEW
+
+* Door slides open when a boss fight is over.
+
+OLD
+
 * Player enters a level and is greeted by a message.
 * Cutscene is triggered where the player is given commands. When the last command of the cutscene is triggered, player character drops a line and after a short delay the control is given to the player.
 * Black screen with some graphics and sound displayed to the player.
